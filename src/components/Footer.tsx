@@ -1,4 +1,7 @@
 import { profile } from '../data'
+import { Marquee } from './Marquee'
+
+const band = ['Let’s make something together', 'Design it', 'Build it', 'Ship it']
 
 function Check({ done }: { done: boolean }) {
   return (
@@ -12,6 +15,7 @@ function Check({ done }: { done: boolean }) {
 export function Footer() {
   return (
     <footer className="footer">
+      <Marquee words={band} className="marquee-band" speed={80} />
       <div className="container footer-top">
         <div>
           <h2 className="footer-signoff">Let’s make something together.</h2>

@@ -6,6 +6,9 @@ import { Marquee } from './components/Marquee'
 import { CaseStudies } from './components/CaseStudies'
 import { DesignWork } from './components/DesignWork'
 import { Footer } from './components/Footer'
+import { LiveSites } from './components/LiveSites'
+import { WaveIntro } from './components/WaveIntro'
+import { StatusBar } from './components/StatusBar'
 
 export default function App() {
   return (
@@ -18,11 +21,14 @@ export default function App() {
         <Hero />
         <Marquee />
         <About />
+        <LiveSites />
         <Resume />
+        <WaveIntro />
         <CaseStudies />
         <DesignWork />
       </main>
       <Footer />
+      <StatusBar />
     </>
   )
 }

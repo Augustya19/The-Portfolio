@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { useAnimate } from 'framer-motion'
 import { playChairRoll, soundAllowed, unlockSound } from '../lib/chairSound'
 
@@ -7,9 +8,66 @@ const EASE_OUT: [number, number, number, number] = [0.22, 0.9, 0.3, 1]
 // Tiny bumps while the casters roll over the floor
 const jitter = (n: number) => Array.from({ length: n }, (_, i) => (i % 2 ? -1.6 : 0) * (1 - i / n))
 
+// The toolkit, set as a wall of type behind the frame in Code mode.
+const WALL = [
+  ['Figma', 'React.js', 'JavaScript', 'Illustrator', 'HTML', 'CSS'],
+  ['Photoshop', 'Gemini API', 'Notion', 'Git', 'Power BI', 'Flask'],
+  ['Interaction design', 'MySQL', 'Canva', 'Responsive design', 'UI/UX'],
+  ['React.js', 'Figma', 'CSS', 'JavaScript', 'Illustrator', 'HTML'],
+  ['Git', 'Notion', 'Photoshop', 'Flask', 'Gemini API', 'Power BI'],
+  ['UI/UX', 'Canva', 'MySQL', 'Interaction design', 'Responsive design'],
+]
+
+function WallRow({ words }: { words: string[] }) {
+  const half = words.map((w, i) => (
+    <span key={i} className="wall-word">
+      {w}
+      <i className={`wall-tile t${i % 3}`}>{w[0]}</i>
+    </span>
+  ))
+  return (
+    <div className="wall-row">
+      <span>{half}</span>
+      <span>{half}</span>
+    </div>
+  )
+}
+
 export function Hero() {
   const [scope, animate] = useAnimate()
   const busy = useRef(false)
+  const [code, setCode] = useState(false)
+  const [origin, setOrigin] = useState({ x: '30%', y: '70%' })
+
+  // Flipping to Code turns the whole site into an editor. The new theme
+  // opens as a circle from the switch (a view transition where supported,
+  // a quick colour fade everywhere else).
+  const flip = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const hero = (scope.current as HTMLElement).getBoundingClientRect()
+    const sw = e.currentTarget.getBoundingClientRect()
+    const cx = sw.left + sw.width / 2
+    const cy = sw.top + sw.height / 2
+    setOrigin({ x: `${cx - hero.left}px`, y: `${cy - hero.top}px` })
+    const next = !code
+    const root = document.documentElement
+    const apply = () => {
+      flushSync(() => setCode(next))
+      if (next) root.dataset.mode = 'code'
+      else delete root.dataset.mode
+      window.dispatchEvent(new CustomEvent('modechange', { detail: next }))
+    }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (doc.startViewTransition && !reduce) {
+      root.style.setProperty('--vt-x', `${cx}px`)
+      root.style.setProperty('--vt-y', `${cy}px`)
+      doc.startViewTransition(apply)
+    } else {
+      root.classList.add('mode-fade')
+      apply()
+      window.setTimeout(() => root.classList.remove('mode-fade'), 700)
+    }
+  }
 
   const rollIn = async (withSound: boolean) => {
     const roll = scope.current.querySelector('.chair-roll') as HTMLElement
@@ -94,7 +152,14 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title" ref={scope}>
+    <section
+      id="top"
+      className="hero"
+      aria-labelledby="hero-title"
+      ref={scope}
+      data-code={code || undefined}
+      style={{ '--ox': origin.x, '--oy': origin.y } as CSSProperties}
+    >
       <div className="hero-canvas">
         <div className="stage">
           <picture className="stage-scene" aria-hidden="true">
@@ -119,9 +184,17 @@ export function Hero() {
         </div>
       </div>
 
+      <div className="code-wall" aria-hidden="true">
+        <div className="wall-rows">
+          {WALL.map((row, i) => (
+            <WallRow key={i} words={row} />
+          ))}
+        </div>
+      </div>
+
       <div className="container hero-grid">
         <div className="frame hero-reveal">
-          <span className="frame-name" aria-hidden="true">Hello</span>
+          <span className="frame-name" aria-hidden="true">{code ? '<Hello />' : 'Hello'}</span>
           <span className="handle tl" aria-hidden="true" />
           <span className="handle tr" aria-hidden="true" />
           <span className="handle bl" aria-hidden="true" />
@@ -132,7 +205,9 @@ export function Hero() {
             <span>Augustya.</span>
           </h1>
           <p className="hero-sub">
-            Graphic and UI/UX designer who takes ideas from Figma to deployed code.
+            {code
+              ? 'And I build what I design. This is the toolkit that gets it from Figma to live.'
+              : 'Graphic and UI/UX designer who takes ideas from Figma to deployed code.'}
           </p>
           <div className="hero-actions">
             <a className="btn" href="#design-work">See my work</a>
@@ -141,7 +216,23 @@ export function Hero() {
             </a>
           </div>
 
-          <span className="frame-size" aria-hidden="true">Fill × Hug</span>
+          <div className="mode">
+            <span className="mode-label" data-on={!code || undefined}>Design</span>
+            <button
+              type="button"
+              className="mode-switch"
+              role="switch"
+              aria-checked={code}
+              aria-label="Switch between design mode and code mode"
+              onClick={flip}
+            >
+              <span className="mode-knob" />
+            </button>
+            <span className="mode-label" data-on={code || undefined}>Code</span>
+            <span className="mode-nudge" aria-hidden="true">{code ? 'and back again' : 'flip me'}</span>
+          </div>
+
+          <span className="frame-size" aria-hidden="true">{code ? 'width: fill; height: hug' : 'Fill × Hug'}</span>
         </div>
       </div>
 

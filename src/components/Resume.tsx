@@ -1,4 +1,7 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { education, experience } from '../data'
+import { Reveal, SCROLL_SPRING, useFinePointer } from '../lib/motion'
 
 const toolkit: Array<{ group: string; items: string[] }> = [
   { group: 'Design', items: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop', 'Canva', 'UI/UX design', 'Interaction design'] },
@@ -15,13 +18,20 @@ function Heading({ children, id }: { children: string; id?: string }) {
 }
 
 export function Resume() {
+  const reduce = useReducedMotion()
+  const fine = useFinePointer()
+  const line = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: line, offset: ['start 75%', 'end 55%'] })
+  const drawn = useSpring(scrollYProgress, SCROLL_SPRING)
   return (
     <section id="experience" className="section resume" aria-labelledby="resume-title">
       <div className="container">
-        <div className="section-head" style={{ marginBottom: 'var(--space-5)' }}>
-          <h2 id="resume-title">Education &amp; Experience</h2>
-          <p>Where I studied, where I’ve worked, and the tools I reach for.</p>
-        </div>
+        <Reveal>
+          <div className="section-head" style={{ marginBottom: 'var(--space-5)' }}>
+            <h2 id="resume-title">Education &amp; Experience</h2>
+            <p>Where I studied, where I’ve worked, and the tools I reach for.</p>
+          </div>
+        </Reveal>
 
         <div className="rb">
           <div className="rb-col">
@@ -48,7 +58,8 @@ export function Resume() {
 
           <section className="rb-block rb-exp" aria-labelledby="rb-work">
             <Heading id="rb-work">Experience</Heading>
-            <ol className="rb-timeline">
+            <ol className="rb-timeline" ref={line}>
+              {!reduce && <motion.span className="rb-drawn" aria-hidden="true" style={{ scaleY: drawn }} />}
               {experience.map((role) => (
                 <li key={role.company + role.duration}>
                   <div className="rb-role-head">
@@ -69,13 +80,25 @@ export function Resume() {
 
             <section className="rb-block rb-toolkit" aria-labelledby="rb-tools">
             <Heading id="rb-tools">Toolkit</Heading>
+            {fine && !reduce && <p className="rb-hand" aria-hidden="true">go on, drag one</p>}
             <div className="rb-groups">
               {toolkit.map((g) => (
                 <div key={g.group}>
                   <p className="rb-group">{g.group}</p>
                   <ul className="rb-tools">
-                    {g.items.map((t) => (
-                      <li key={t}>{t}</li>
+                    {g.items.map((t, i) => (
+                      <motion.li
+                        key={t}
+                        drag={fine && !reduce}
+                        dragSnapToOrigin
+                        dragElastic={0.6}
+                        dragTransition={{ bounceStiffness: 320, bounceDamping: 12 }}
+                        whileHover={reduce ? undefined : { y: -3, rotate: i % 2 ? 3 : -3 }}
+                        whileDrag={{ scale: 1.12, rotate: i % 2 ? -6 : 6, zIndex: 5 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+                      >
+                        {t}
+                      </motion.li>
                     ))}
                   </ul>
                 </div>

@@ -208,3 +208,50 @@ export const designWork: WorkItem[] = (projects as WorkItem[]).map((p) => ({
   ...p,
   image: p.image ?? thumbs[p.link],
 }))
+
+// Projects that are deployed and usable right now. Descriptions come from the
+// case studies above and each project's GitHub repo description.
+export type LiveSite = { name: string; kind: string; description: string; url: string; shot: string; tone: string }
+
+export const liveSites: LiveSite[] = [
+  {
+    name: 'SHUSH',
+    kind: 'Women’s health portal',
+    description: 'A women’s health awareness platform with an anonymous-first design.',
+    url: 'https://shush-health.vercel.app/',
+    shot: 'live/shush.webp',
+    tone: '#FE95AD',
+  },
+  {
+    name: 'AdmitSync',
+    kind: 'College application tracker',
+    description: 'Entrance exam deadlines from 30+ official sources on one personalised timeline.',
+    url: 'https://admitsync.vercel.app',
+    shot: 'live/admitsync.webp',
+    tone: '#FEBE76',
+  },
+  {
+    name: 'Renewal Year',
+    kind: 'Subscription tracker',
+    description: 'Every subscription gets a house and a little creature, so what you pay for each month is easy to see.',
+    url: 'https://renewal-year.vercel.app',
+    shot: 'live/renewal.webp',
+    tone: '#B9DDB3',
+  },
+  {
+    name: 'Career GPS',
+    kind: 'Career transition simulator',
+    description: 'Compares your current skills with a target role and maps the gaps into a learning roadmap.',
+    url: 'https://career-gps-alpha.vercel.app',
+    shot: 'live/careergps.webp',
+    tone: '#FED358',
+  },
+  {
+    name: 'ELI5',
+    kind: 'Explain Like I’m 5',
+    description: 'An AI tool that explains complex concepts in simple terms.',
+    url: 'https://explain-like-im-5-ten.vercel.app',
+    shot: 'live/eli5.webp',
+    tone: '#90B9E2',
+  },
+]

@@ -3,6 +3,7 @@ import { profile } from '../data'
 
 const links = [
   { href: '#about', label: 'About' },
+  { href: '#live', label: 'Live sites' },
   { href: '#experience', label: 'Work' },
   { href: '#design-work', label: 'Play' },
 ]
