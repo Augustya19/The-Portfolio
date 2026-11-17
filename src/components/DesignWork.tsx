@@ -55,11 +55,11 @@ export function DesignWork() {
               return (
                 <motion.a
                   layout={!reduce}
-                  initial={reduce ? false : { opacity: 0, y: 40, scale: 0.94 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={reduce ? false : { opacity: 0, y: -70, scale: 1.08, rotate: tilts[n % tilts.length] * 4 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                   exit={reduce ? undefined : { opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
                   viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-                  transition={{ type: 'spring', stiffness: 90, damping: 16, delay: (i % 3) * 0.06, layout: { type: 'spring', stiffness: 160, damping: 22 } }}
+                  transition={{ type: 'spring', stiffness: 150, damping: 10, mass: 0.8, delay: (i % 3) * 0.12, layout: { type: 'spring', stiffness: 160, damping: 22 } }}
                   className="note-card"
                   key={item.link}
                   href={item.link}

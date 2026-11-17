@@ -133,12 +133,13 @@ export function LiveSites() {
               </div>
 
               <div className="bw-view" ref={view} data-auto={!live && !reduce ? '' : undefined}>
+                {!reduce && <span key={`load-${active}`} className="bw-load" aria-hidden="true" />}
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={site.url}
                     className="bw-page"
                     initial={reduce ? false : { opacity: 0, x: 60, scale: 0.97 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    animate={{ opacity: 1, x: 0, scale: 1, transition: { type: 'spring', stiffness: 170, damping: 24, delay: reduce ? 0 : 0.42 } }}
                     exit={reduce ? undefined : { opacity: 0, x: -60, scale: 0.97 }}
                     transition={{ type: 'spring', stiffness: 170, damping: 24 }}
                   >

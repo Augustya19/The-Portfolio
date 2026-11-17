@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { SCROLL_SPRING } from '../lib/motion'
 
 const SEGMENTS = 10
@@ -19,6 +19,24 @@ function Lemon() {
       <circle r="9" fill="#FFFBF8" />
     </svg>
   )
+}
+
+// Droplets thrown up either side of the lemon as it lands: [side, drift, peak height, size, start]
+const DROPS: Array<[number, number, number, number, number]> = [
+  [-1, 150, 150, 22, 0.32], [-1, 90, 210, 16, 0.33], [-1, 210, 110, 13, 0.34], [-1, 40, 170, 11, 0.35],
+  [1, 140, 190, 20, 0.32], [1, 80, 130, 14, 0.335], [1, 220, 160, 17, 0.34], [1, 35, 220, 12, 0.35],
+]
+
+function Drop({ p, d }: { p: MotionValue<number>; d: [number, number, number, number, number] }) {
+  const [side, drift, peak, size, start] = d
+  const end = start + 0.22
+  const t = useTransform(p, [start, end], [0, 1], { clamp: true })
+  // start at the lemon's rim on the waterline, then arc outward
+  const x = useTransform(t, (v) => side * (95 + drift * v))
+  const y = useTransform(t, (v) => -peak * 4 * v * (1 - v))
+  const opacity = useTransform(p, [start, start + 0.015, end - 0.05, end], [0, 1, 1, 0])
+  const scale = useTransform(t, [0, 0.35, 1], [0.3, 1, 0.55])
+  return <motion.i className="wave-drop" style={{ x, y, opacity, scale, width: size, height: size * 1.25 }} />
 }
 
 /**
@@ -59,6 +77,12 @@ export function WaveIntro() {
           <motion.div className="wave-lemon-spin" style={{ rotate: lemonRotate, scale: lemonScale }}>
             <Lemon />
           </motion.div>
+        </motion.div>
+
+        <motion.div className="wave-splash" style={{ y: waveY }}>
+          {DROPS.map((d, i) => (
+            <Drop key={i} p={p} d={d} />
+          ))}
         </motion.div>
 
         <motion.p className="wave-line" style={{ opacity: lineOpacity, y: lineY }}>

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useInViewOnce } from '../lib/useInView'
 import type { CaseStudy } from '../data'
 
 const tones: Record<CaseStudy['color'], { c: string; c2: string; on: string }> = {
@@ -10,6 +11,7 @@ const tones: Record<CaseStudy['color'], { c: string; c2: string; on: string }> =
 
 export function CaseFolder({ study }: { study: CaseStudy }) {
   const t = tones[study.color]
+  const [ref, open] = useInViewOnce<HTMLAnchorElement>(0.45)
   const rows = [
     ['Problem', study.problem],
     ['Role', study.role],
@@ -19,6 +21,8 @@ export function CaseFolder({ study }: { study: CaseStudy }) {
   return (
     <a
       className="cfolder"
+      ref={ref}
+      data-open={open || undefined}
       href={study.notion}
       target="_blank"
       rel="noopener noreferrer"

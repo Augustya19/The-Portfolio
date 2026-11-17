@@ -200,9 +200,22 @@ export function Hero() {
           <span className="handle bl" aria-hidden="true" />
           <span className="handle br" aria-hidden="true" />
 
-          <h1 id="hero-title" className="hero-title">
-            <span>Hey, I’m</span>
-            <span>Augustya.</span>
+          <h1 id="hero-title" className="hero-title" aria-label="Hey, I’m Augustya.">
+            {['Hey, I’m', 'Augustya.'].reduce<{ out: React.ReactNode[]; i: number }>(
+              (acc, line, li) => {
+                acc.out.push(
+                  <span key={li} aria-hidden="true">
+                    {[...line].map((ch) => (
+                      <span key={acc.i} className="ch" style={{ '--i': acc.i++ } as CSSProperties}>
+                        {ch === ' ' ? '\u00a0' : ch}
+                      </span>
+                    ))}
+                  </span>,
+                )
+                return acc
+              },
+              { out: [], i: 0 },
+            ).out}
           </h1>
           <p className="hero-sub">
             {code
