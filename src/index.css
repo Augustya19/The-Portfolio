@@ -1635,7 +1635,6 @@ a.mf { cursor: pointer; }
   --blue: #79C0FF;
   --pink: #FF7B9C;        /* keyword pink */
   --peach: #FFA657;       /* number orange */
-  --font: var(--font-code);
   --on-light: #0B0E14;
 }
 :root { --on-light: #2F2F33; --mint: #7EE787; }
@@ -1651,17 +1650,10 @@ a.mf { cursor: pointer; }
 }
 
 :root[data-mode='code'] body {
-  font-variation-settings: normal;
   background-image: radial-gradient(rgb(230 237 243 / 0.06) 1px, transparent 1.2px);
   background-size: 22px 22px;
   padding-bottom: 28px;
 }
-:root[data-mode='code'] h1, :root[data-mode='code'] h2, :root[data-mode='code'] h3 { font-variation-settings: normal !important; letter-spacing: -0.03em; font-weight: 700; }
-:root[data-mode='code'] .section-head h2, :root[data-mode='code'] .about-title { font-size: clamp(34px, 4.4vw, 60px); }
-:root[data-mode='code'] .section-head h2::before,
-:root[data-mode='code'] .about-title::before { content: '// '; color: #6E7681; font-weight: 400; }
-:root[data-mode='code'] .section-head p::before { content: '/* '; color: #6E7681; }
-:root[data-mode='code'] .section-head p::after { content: ' */'; color: #6E7681; }
 :root[data-mode='code'] ::selection { background: rgb(121 184 255 / 0.35); }
 
 /* text that always sits on a bright colour stays dark */
@@ -1677,7 +1669,6 @@ a.mf { cursor: pointer; }
 
 /* nav reads like a file tree */
 :root[data-mode='code'] .nav { background: rgb(11 14 20 / 0.85); border-bottom: 1px solid var(--line); }
-:root[data-mode='code'] .nav-links a:not(.btn)::before { content: './'; color: var(--mint); }
 :root[data-mode='code'] .nav-logo::after { content: '_'; color: var(--mint); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 
@@ -1722,12 +1713,14 @@ a.mf { cursor: pointer; }
 :root[data-mode='code'] .live-kicker { background: #0B0E14; border-color: var(--line); }
 
 /* the wave into case studies */
-:root[data-mode='code'] .wave-fill, :root[data-mode='code'] .wave-edge path { background: #131821; fill: #131821; }
-:root[data-mode='code'] .wave-line { color: var(--ink); }
-:root[data-mode='code'] .wave-line em { color: var(--mint); }
-:root[data-mode='code'] .wave-hint { color: var(--cobalt); }
-:root[data-mode='code'] .cases { background: #131821; color: var(--ink); }
-:root[data-mode='code'] .cases .section-head h2 { color: var(--ink); }
+:root[data-mode='code'] .wave-fill { background: #2F6FB0; }
+:root[data-mode='code'] .wave-edge path { fill: #2F6FB0; }
+:root[data-mode='code'] .wave-line { color: #FFFBF8; }
+:root[data-mode='code'] .wave-line em { color: var(--yellow); }
+:root[data-mode='code'] .wave-hint { color: var(--yellow); }
+:root[data-mode='code'] .cases { background: #2F6FB0; color: #FFFBF8; }
+:root[data-mode='code'] .cases .section-head h2 { color: #FFFBF8; }
+:root[data-mode='code'] .cases .section-head p { color: rgb(255 251 248 / 0.85); }
 
 /* design work */
 :root[data-mode='code'] .work-section { background: #0B0E14; }
@@ -1738,7 +1731,6 @@ a.mf { cursor: pointer; }
 /* footer keeps the darkest tone */
 :root[data-mode='code'] .footer { background: #06080C; color: var(--ink); border-top: 1px solid var(--line); }
 :root[data-mode='code'] .footer a, :root[data-mode='code'] .footer-inner .nav-logo { color: var(--ink); }
-:root[data-mode='code'] .footer-signoff::before { content: 'return ('; display: block; font-size: 0.4em; color: var(--pink); margin-bottom: 0.3em; }
 :root[data-mode='code'] .footer .footer-mail { color: var(--mint); }
 
 /* editor status bar */
@@ -1752,8 +1744,6 @@ a.mf { cursor: pointer; }
 .sb-push { flex: 1; }
 .sb-ok { color: #D2F8D6; }
 @media (max-width: 720px) { .sb-hide, .sb-ok { display: none; } }
-:root[data-mode='code'] .hero-title { font-size: clamp(40px, 5.2vw, 78px); letter-spacing: -0.05em; }
-:root[data-mode='code'] .live-name { font-size: clamp(22px, 2.5vw, 36px); letter-spacing: -0.04em; }
 :root[data-mode='code'] .sticky, :root[data-mode='code'] .footer .sticky .todo a { color: #2F2F33; }
 :root[data-mode='code'] .sticky-title { color: #2F6FB0; }
 :root[data-mode='code'] .todo-box { stroke: #2F2F33; }
