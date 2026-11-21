@@ -90,18 +90,6 @@ const notion = (id: string) => `https://app.notion.com/p/${id}`
 // Order matters: featured studies appear on the page in this order.
 export const caseStudies: CaseStudy[] = [
   {
-    title: 'SHUSH',
-    headline: 'Women’s Health Portal',
-    problem: 'Menstrual health education is missing from most Indian schools and homes.',
-    role: 'Product, design and build',
-    outcome: 'An anonymous, mobile-first health hub, live on the web.',
-    tags: ['Health', 'Mobile-first'],
-    description: 'A women’s health awareness platform with an anonymous-first design.',
-    color: 'pink',
-    notion: notion('339be2d7216a8066910ad3188f4a6236'),
-    featured: true,
-  },
-  {
     title: 'AdmitSync',
     headline: 'College Application Tracker',
     problem: 'Exam deadlines are scattered across 30+ official sources.',
@@ -114,6 +102,30 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
   },
   {
+    title: 'Rapido',
+    headline: 'Quick Access to Rides and Tickets',
+    problem: 'Active rides and metro tickets sit two or three taps deep in the app.',
+    role: 'Product thinking and UI concept',
+    outcome: 'Live rides and tickets on the Lock Screen and in the Dynamic Island.',
+    tags: ['Concept', 'Mobility'],
+    description: 'A Live Activity and widget concept that puts active rides and metro tickets on the Lock Screen.',
+    color: 'powder',
+    notion: notion('411be2d7216a81779559d0ec00235068'),
+    featured: true,
+  },
+  {
+    title: 'SHUSH',
+    headline: 'Women’s Health Portal',
+    problem: 'Menstrual health education is missing from most Indian schools and homes.',
+    role: 'Product, design and build',
+    outcome: 'An anonymous, mobile-first health hub, live on the web.',
+    tags: ['Health', 'Mobile-first'],
+    description: 'A women’s health awareness platform with an anonymous-first design.',
+    color: 'pink',
+    notion: notion('339be2d7216a8066910ad3188f4a6236'),
+    featured: true,
+  },
+  {
     title: 'Uber',
     headline: 'Fare Revision Transparency for Ride-Hailing Apps',
     problem: 'Riders only see a higher fare on the receipt, after paying.',
@@ -121,20 +133,8 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'An itemised fare-revision screen shown before payment.',
     tags: ['Concept', 'Mobility'],
     description: 'A concept that explains fare revisions to riders in plain language.',
-    color: 'powder',
+    color: 'lavender',
     notion: notion('2cabe2d7216a80ce845bd86145758bec'),
-    featured: true,
-  },
-  {
-    title: 'Rapido',
-    headline: 'Quick Access for iOS',
-    problem: 'Active rides and metro tickets sit two or three taps deep in the app.',
-    role: 'Product thinking and UI concept',
-    outcome: 'Live rides and tickets on the Lock Screen and in the Dynamic Island.',
-    tags: ['Concept', 'iOS', 'Mobility'],
-    description: 'A Live Activity and widget concept that puts active rides and metro tickets on the Lock Screen.',
-    color: 'sky',
-    notion: notion('411be2d7216a81779559d0ec00235068'),
     featured: true,
   },
   {
@@ -145,9 +145,8 @@ export const caseStudies: CaseStudy[] = [
     outcome: 'One short AI workout a day that adapts to feedback.',
     tags: ['AI', 'Health'],
     description: 'An AI fitness coach that builds personalised plans.',
-    color: 'lavender',
+    color: 'sky',
     notion: notion('2c5be2d7216a8071a375fd5e6d48221e'),
-    featured: true,
   },
   {
     title: 'ELI5',
@@ -183,7 +182,7 @@ export const caseStudies: CaseStudy[] = [
     description: 'A teardown of a fintech app’s onboarding and trust gaps.',
     color: 'powder',
     notion: notion('410be2d7216a81318a05ee0f440e9b1c'),
-  },
+  }
 ]
 
 export type WorkCategory = 'Illustration' | 'UI/UX' | 'Branding'
