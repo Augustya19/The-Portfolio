@@ -224,7 +224,7 @@ export const liveSites: LiveSite[] = [
   {
     name: 'AdmitSync',
     kind: 'College application tracker',
-    description: 'Entrance exam deadlines from 30+ official sources on one personalised timeline.',
+    description: '43 entrance exams in one personal plan, with dates checked against official notices and reminders before each deadline.',
     url: 'https://admitsync.vercel.app',
     shot: 'live/admitsync.webp',
     tone: '#FEBE76',
