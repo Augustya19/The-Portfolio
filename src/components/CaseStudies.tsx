@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { caseStudies } from '../data'
+import { featuredStudies } from '../data'
 import { CaseFinder } from './CaseFinder'
 import { CaseFolder } from './CaseFolder'
 
@@ -21,7 +21,7 @@ export function CaseStudies() {
         </div>
 
         <ul className="case-grid" role="list">
-          {caseStudies.filter((c) => c.featured).map((study, i) => (
+          {featuredStudies.map((study, i) => (
             <motion.li
               key={study.notion}
               initial={reduce ? false : { opacity: 0, y: 60, rotate: i % 2 ? 5 : -5 }}

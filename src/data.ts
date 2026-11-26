@@ -77,7 +77,9 @@ export type CaseStudy = {
   color: 'lavender' | 'powder' | 'pink' | 'sky'
   headline: string // From the Notion page title, shown after the name.
   notion: string
-  featured?: boolean // Shown as a big folder on the page; every study appears in "View all".
+  date: string // YYYY-MM, from the Notion page. "View all" lists studies newest first.
+  // Shown as a big folder on the page, in this position (1 = first). Every study appears in "View all".
+  featured?: number
   // Summary shown on the paper that pops out of a featured folder. Taken from the Notion page.
   problem?: string
   role?: string
@@ -87,19 +89,32 @@ export type CaseStudy = {
 
 const notion = (id: string) => `https://app.notion.com/p/${id}`
 
-// Order matters: featured studies appear on the page in this order.
+// Keep this list newest first. "View all" sorts by date, and studies from the
+// same month keep the order they have here.
 export const caseStudies: CaseStudy[] = [
   {
-    title: 'AdmitSync',
-    headline: 'College Application Tracker',
-    problem: 'Exam deadlines are scattered across 30+ official sources.',
-    role: 'Product, design and build',
-    outcome: 'One personalised deadline timeline, live on the web.',
-    tags: ['EdTech', 'Gemini AI'],
-    description: 'A college application tracker for entrance exam deadlines.',
-    color: 'sky',
-    notion: notion('339be2d7216a8025aa2df48a8152d912'),
-    featured: true,
+    title: 'Figma',
+    headline: 'Feedback Designers Can Act On',
+    description: 'A concept that helps reviewers write clearer feedback and shows them what changed because of it.',
+    color: 'pink',
+    date: '2026-11',
+    notion: notion('424be2d7216a81798008cfd656fc4fd7'),
+  },
+  {
+    title: 'Blinkit',
+    headline: 'Order for Mom',
+    description: 'A “For family” mode for people who order groceries for their parents in another city.',
+    color: 'powder',
+    date: '2026-11',
+    notion: notion('418be2d7216a81928428e8e249c89622'),
+  },
+  {
+    title: 'UPI',
+    headline: 'Did My Money Go?',
+    description: 'A redesign of the moments after a UPI payment gets stuck, for both the payer and the shopkeeper.',
+    color: 'lavender',
+    date: '2026-11',
+    notion: notion('418be2d7216a813ba785d4cc790bc463'),
   },
   {
     title: 'Rapido',
@@ -110,20 +125,46 @@ export const caseStudies: CaseStudy[] = [
     tags: ['Concept', 'Mobility'],
     description: 'A Live Activity and widget concept that puts active rides and metro tickets on the Lock Screen.',
     color: 'powder',
+    date: '2026-11',
     notion: notion('411be2d7216a81779559d0ec00235068'),
-    featured: true,
+    featured: 2,
   },
   {
-    title: 'SHUSH',
-    headline: 'Women’s Health Portal',
-    problem: 'Menstrual health education is missing from most Indian schools and homes.',
-    role: 'Product, design and build',
-    outcome: 'An anonymous, mobile-first health hub, live on the web.',
-    tags: ['Health', 'Mobile-first'],
-    description: 'A women’s health awareness platform with an anonymous-first design.',
+    title: 'BlinkMoney',
+    headline: 'Product Teardown',
+    description: 'A teardown of a fintech app’s onboarding and trust gaps.',
     color: 'pink',
-    notion: notion('339be2d7216a8066910ad3188f4a6236'),
-    featured: true,
+    date: '2026-11',
+    notion: notion('410be2d7216a81318a05ee0f440e9b1c'),
+  },
+  {
+    title: 'AdmitSync',
+    headline: 'College Application Tracker',
+    problem: 'Exam deadlines are scattered across 30+ official sources.',
+    role: 'Product, design and build',
+    outcome: 'One personalised deadline timeline, live on the web.',
+    tags: ['EdTech', 'Gemini AI'],
+    description: 'A college application tracker for entrance exam deadlines.',
+    color: 'sky',
+    date: '2026-03',
+    notion: notion('339be2d7216a8025aa2df48a8152d912'),
+    featured: 1,
+  },
+  {
+    title: 'Spotify',
+    headline: 'Find That Tune',
+    description: 'A concept for finding a song by humming the melody.',
+    color: 'pink',
+    date: '2026-03',
+    notion: notion('324be2d7216a83af8bf701aaac609a95'),
+  },
+  {
+    title: 'Spotify',
+    headline: 'Focus Mode Intelligence',
+    description: 'A concept that tunes music to what you are doing: coding, reading or relaxing.',
+    color: 'powder',
+    date: '2026-03',
+    notion: notion('2ebbe2d7216a80cf8bcee6c78ddf1395'),
   },
   {
     title: 'Uber',
@@ -134,56 +175,32 @@ export const caseStudies: CaseStudy[] = [
     tags: ['Concept', 'Mobility'],
     description: 'A concept that explains fare revisions to riders in plain language.',
     color: 'lavender',
+    date: '2025-12',
     notion: notion('2cabe2d7216a80ce845bd86145758bec'),
-    featured: true,
+    featured: 4,
   },
   {
-    title: 'FitAI',
-    headline: 'AI Fitness Coach',
-    problem: 'Beginners quit because fitness apps overwhelm them on day one.',
-    role: 'Product and UX',
-    outcome: 'One short AI workout a day that adapts to feedback.',
-    tags: ['AI', 'Health'],
-    description: 'An AI fitness coach that builds personalised plans.',
-    color: 'sky',
-    notion: notion('2c5be2d7216a8071a375fd5e6d48221e'),
-  },
-  {
-    title: 'ELI5',
-    headline: 'Explain Like I’m 5',
-    description: 'An AI tool that explains complex concepts in simple terms.',
-    color: 'powder',
-    notion: notion('303be2d7216a808db049eab46973f3fb'),
-  },
-  {
-    title: 'Spotify',
-    headline: 'Find That Tune',
-    description: 'A concept for finding a song by humming the melody.',
+    title: 'SHUSH',
+    headline: 'Women’s Health Portal',
+    problem: 'Menstrual health education is missing from most Indian schools and homes.',
+    role: 'Product, design and build',
+    outcome: 'An anonymous, mobile-first health hub, live on the web.',
+    tags: ['Health', 'Mobile-first'],
+    description: 'A women’s health awareness platform with an anonymous-first design.',
     color: 'pink',
-    notion: notion('324be2d7216a83af8bf701aaac609a95'),
+    date: '2025-08',
+    notion: notion('339be2d7216a8066910ad3188f4a6236'),
+    featured: 3,
   },
-  {
-    title: 'Spotify',
-    headline: 'Focus Mode Intelligence',
-    description: 'A concept that tunes music to what you are doing: coding, reading or relaxing.',
-    color: 'lavender',
-    notion: notion('2ebbe2d7216a80cf8bcee6c78ddf1395'),
-  },
-  {
-    title: 'Rentickle',
-    headline: 'PDP Redesign',
-    description: 'A product page redesign for furniture rental.',
-    color: 'sky',
-    notion: notion('410be2d7216a81dd9af9df2447f1c0f9'),
-  },
-  {
-    title: 'BlinkMoney',
-    headline: 'Product Teardown',
-    description: 'A teardown of a fintech app’s onboarding and trust gaps.',
-    color: 'powder',
-    notion: notion('410be2d7216a81318a05ee0f440e9b1c'),
-  }
 ]
+
+// Big folders on the page, in their set positions.
+export const featuredStudies = caseStudies
+  .filter((c) => c.featured)
+  .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
+
+// "View all": newest first. Array.sort is stable, so same-month studies keep list order.
+export const studiesByDate = [...caseStudies].sort((a, b) => b.date.localeCompare(a.date))
 
 export type WorkCategory = 'Illustration' | 'UI/UX' | 'Branding'
 

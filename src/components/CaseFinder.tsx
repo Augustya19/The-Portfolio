@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { caseStudies, type CaseStudy } from '../data'
+import { studiesByDate, type CaseStudy } from '../data'
 
 const folderFill: Record<CaseStudy['color'], [string, string]> = {
   lavender: ['#A9CBEE', '#DCEAF8'],
@@ -113,7 +113,7 @@ export function CaseFinder({ open, onClose }: { open: boolean; onClose: () => vo
             <div className="mac-body">
 
               <ul className="mac-grid">
-                {caseStudies.map((study) => (
+                {studiesByDate.map((study) => (
                   <li key={study.notion}>
                     {study.notion ? (
                       <a className="mf" href={study.notion} target="_blank" rel="noopener noreferrer">
@@ -134,7 +134,7 @@ export function CaseFinder({ open, onClose }: { open: boolean; onClose: () => vo
               </ul>
             </div>
 
-            <div className="mac-status">{caseStudies.length} items</div>
+            <div className="mac-status">{studiesByDate.length} items</div>
           </motion.div>
         </motion.div>
       )}
